@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parth 2027"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#121314"><title>Parth 2027 dashboard</title>
+<meta name="claude:search" content="A private training and health dashboard with tabs for today, strength, health, nutrition, workouts and a plan calendar. Dark cards with charts and a daily checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121314;--card:#1d1e20;--line:#34363a;--tx:#f2f0ec;--mu:#a3a19c;--ac:#f2f2f2;--g:#3dbe5a;--am:#e0a93c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font:500 14px Manrope,system-ui,sans-serif}
+nav{position:fixed;left:0;top:0;bottom:0;width:64px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:calc(14px + env(safe-area-inset-top,0px));background:var(--bg);z-index:5}
+nav b{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:8px}
+nav button{width:46px;height:42px;border:0;border-radius:99px;background:none;color:var(--mu);cursor:pointer}nav button.on{background:var(--ac);color:#161616}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+main{margin-left:64px;padding:26px}h1{font-weight:300;font-size:clamp(26px,3.6vw,42px);letter-spacing:-.02em;margin:6px 0;color:var(--mu)}h1 span{color:var(--ac)}.mu{color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;grid-auto-flow:dense}
+.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;animation:up .45s both;transition:transform .15s;min-width:0}
+.w2{grid-column:span 2}.w4{grid-column:span 4}
+.c::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(220px at var(--x) var(--y),#ffffff14,transparent)}.c:hover::after{opacity:1}
+.h{display:flex;justify-content:space-between;gap:8px}.p{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mu)}.p.g{color:var(--g)}.p.a{color:var(--am)}
+.n{font-size:46px;font-weight:300;letter-spacing:-.03em}.n small{font-size:16px;color:var(--mu);letter-spacing:0}
+.f{margin-top:auto;font-size:12px;color:var(--mu)}.f::before{content:"";display:inline-block;width:6px;height:6px;border-radius:9px;background:var(--g);margin-right:6px}
+svg.ch{width:100%;height:130px;overflow:visible}.ln{stroke-dasharray:1;animation:dr 1s both}rect.b{transform-origin:bottom;transform-box:fill-box;animation:gr .7s both}
+label{display:flex;gap:10px;align-items:center;min-height:32px}input{width:18px;height:18px;accent-color:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.d{border:1px solid var(--line);border-radius:10px;min-height:62px;padding:6px;font-size:12px;overflow:hidden}.d.t{border:2px solid var(--ac)}.d i{font-style:normal;background:var(--ac);color:#161616;border-radius:99px;padding:0 6px;display:inline-block}
+#tip{position:fixed;display:none;pointer-events:none;background:#000;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;z-index:9;white-space:pre}
+@keyframes up{from{opacity:0;translate:0 12px}}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes gr{from{transform:scaleY(0)}}
+@media(max-width:800px){nav{top:auto;right:0;width:auto;flex-direction:row;justify-content:space-around;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}nav b{display:none}main{margin:0;padding:18px 14px 80px}.grid{grid-template-columns:1fr}.w2,.w4{grid-column:auto}.d{min-height:52px;padding:3px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><nav id="nav"></nav><main id="m"></main><div id="tip"></div>
+<script>
+const DATA={pulled:"23 Dec 2026, about 3 pm IST",
+readiness:81,sleepLast:9.13,sleepUsual:7.35,rhr:54,rhrUsual:53,
+/* 30 days, 24 Nov to 23 Dec */
+sleep:[7.6,7.5,7.8,5.5,6.5,6.2,8.1,6.3,7.5,7.7,7.3,7.5,7.1,5.9,7.7,8,4.6,7.2,7.2,6.6,8.4,9.6,8.2,7.7,6.1,8.2,7.2,6.2,8,9.1],
+hr:[55,55,56,57,62,60,56,52,53,53,56,51,54,56,53,53,53,53,52,53,50,52,53,54,52,53,53,53,54,54],
+weight:[69.1,69.1,68.4,null,69.8,70.1,69.1,null,null,68.3,69.1,68.1,69.1,68.1,68.8,68.4,68.4,null,67.7,68.1,67.4,67.4,67.8,67.3,68,67.5,67.5,67.1,67.5,67.3],
+weeks:["5 Oct","12 Oct","19 Oct","26 Oct","2 Nov","9 Nov","16 Nov","23 Nov","30 Nov","7 Dec","14 Dec","21 Dec"],
+lifts:[4,4,4,3,3,2,3,4,3,2,3,2],liftMin:[181,208,260,253,175,114,193,199,195,116,187,133],
+ctl:[51.6,50.9,50.4,49.6,48.4,49,49.7,49.1,48,48.7,48.1,49.1,50.3,49.5],atl:[48,44.2,42.2,38.6,33.5,39.1,44.1,41.7,36.1,41.8,39.6,46.4,53.1,48.2],
+/* December: minutes logged per day, and lifting days */
+dec:[28,129,84,150,21,77,97,92,29,104,32,88,45,0,107,117,78,0,134,75,168,146,50],liftDays:[2,4,8,10,15,16,19,21,22],
+split:{Walking:1153,Strength:697,Other:251,Basketball:79,Rowing:53,HIIT:30}};
+const D=DATA,$=s=>document.querySelector(s),day=(i,s)=>new Date(Date.UTC(2026,10,24)+(i+(s||0))*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const days=n=>[...Array(n)].map((_,i)=>day(i,30-n)),AH="Apple Health (recorded via WHOOP)";
+const card=(t,pill,body,src,cls="",pc="")=>`<section class="c ${cls}"><div class="h"><span>${t}</span>${pill?`<span class="p ${pc}">${pill}</span>`:""}</div>${body}<div class="f">${src}</div></section>`;
+const num=(v,u="",d=0)=>`<div class="n"><span data-v="${v}" data-d="${d}">${v.toFixed(d)}</span> <small>${u}</small></div>`;
+function line(sets,labels,unit){const all=sets.flatMap(s=>s.v).filter(x=>x!=null),lo=Math.min(...all),hi=Math.max(...all),n=labels.length,X=i=>i*600/(n-1),Y=v=>120-(v-lo)/(hi-lo||1)*110;
+return `<svg class="ch" viewBox="0 0 600 130" preserveAspectRatio="none" data-l='${JSON.stringify({sets,labels,unit})}'>${sets.map((s,k)=>`<polyline class="ln" pathLength="1" fill="none" stroke="${k?"#77787c":"#f2f2f2"}" stroke-width="2" vector-effect="non-scaling-stroke" points="${s.v.map((v,i)=>v==null?"":X(i)+","+Y(v)).join(" ")}"/>`).join("")}<line class="x" y2="130" stroke="#a3a19c" opacity="0" vector-effect="non-scaling-stroke"/></svg><div class="h mu"><span>${labels[0]}</span><span>${labels[n-1]}</span></div>`}
+function bars(v,l,u){const m=Math.max(...v),w=600/v.length;return `<svg class="ch" viewBox="0 0 600 130" preserveAspectRatio="none">${v.map((x,i)=>`<rect class="b" x="${i*w+2}" y="${130-x/m*125}" width="${w-4}" height="${x/m*125}" rx="3" fill="#f2f2f2" data-t="${l[i]}: ${x} ${u}"/>`).join("")}</svg><div class="h mu"><span>${l[0]}</span><span>${l[l.length-1]}</span></div>`}
+const avg=a=>a.reduce((x,y)=>x+y)/a.length,roll=D.sleep.map((_,i,a)=>+avg(a.slice(Math.max(0,i-6),i+1)).toFixed(2));
+const checks=["Train (4 lifting days a week)","135 g protein","Within 1,500 kcal","12,000+ steps","Meditate","Journal","Lights out 10:00 to 10:30 pm"];
+const key="p27-"+new Date().toLocaleDateString("en-CA");let done={};try{done=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+const rows=a=>a.map(r=>`<div class="row"><span>${r[0]}</span><span class="mu">${r[1]}</span></div>`).join("");
+const wk=()=>card("Weight","Goal 59 to 60 kg",num(67.3,"kg",1)+line([{n:"Weight",v:D.weight}],days(30),"kg"),"Apple Health, 30 days","w2");
+const V=[
+["Today","M3 11l9-7 9 7v9H3z",["Recovery is up.","Readiness is 81."],"9.1 h sleep / resting HR 54 / no HRV data",()=>
+card("Readiness","Go hard",`<svg viewBox="0 0 120 120" style="height:130px"><circle cx="60" cy="60" r="50" fill="none" stroke="#34363a" stroke-width="8"/><circle class="ln" pathLength="100" cx="60" cy="60" r="50" fill="none" stroke="#f2f2f2" stroke-width="8" stroke-dasharray="81 100" transform="rotate(-90 60 60)" data-t="23 Dec: 81 of 100"/><text x="60" y="70" text-anchor="middle" fill="#f2f0ec" font-size="32" font-weight="300">81</text></svg><div class="mu">Sleep well above usual, resting HR in line, training form neutral. Medium confidence.</div>`,"Tarin, from Apple Health","","g")+
+card("This week","Since 21 Dec",num(364,"min")+rows([["Lifts","2 of 4"],["Lift time","133 min"]]),AH)+
+card("Daily checklist","Today",checks.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${done[i]?"checked":""}>${c}</label>`).join(""),"Your targets, saved in this browser","w2")+
+card("Last workout","23 Dec",num(26,"min")+"<div>Walk</div>"+rows([["Last lift, 22 Dec","73 min, 329 kcal"]]),AH,"w2")+wk()],
+["Strength","M4 9v6M8 6v12M16 6v12M20 9v6M8 12h8",["Lifting is steady.","2 sessions this week."],"4 days a week planned / upper and lower twice / sets not synced",()=>
+card("Lifts per week","Target 4",bars(D.lifts,D.weeks,"sessions"),AH+". Week of 21 Dec is partial","w2")+
+card("Lifting minutes","12 weeks",bars(D.liftMin,D.weeks,"min"),AH,"w2")+
+card("Main lifts for 2027","No sets yet",rows(["Incline barbell press","Weighted chin-ups","Shoulder press","Squats"].map(x=>[x,"Waiting for sets"]))+`<div class="mu">Connect Hevy to Tarin, then refresh to add the body map, estimated 1RM and hard sets.</div>`,"Your choice. No set data from Tarin","w4","a")],
+["Health","M3 12h4l3-7 4 14 3-7h4",["You slept long.","9.1 hours last night."],"Usual 7.4 h / resting HR 54 / weight 67.3 kg",()=>
+card("Sleep","Usual 7.4 h",num(9.13,"h",1)+line([{n:"Night",v:D.sleep},{n:"7-night average",v:roll}],days(30),"h")+`<div class="mu">White is each night, gray is the 7-night average.</div>`,AH,"w4")+
+card("Resting heart rate","Usual 53",num(54,"bpm")+line([{n:"Resting HR",v:D.hr}],days(30),"bpm"),AH,"w2")+wk()],
+["Nutrition","M7 3v18M4 3v5a3 3 0 006 0V3M17 3c-3 2-3 9 0 9v9",["Targets are set.","Nothing logged yet."],"1,500 kcal / 135 g protein / no food in Tarin for 7 days",()=>
+card("Calories","Daily target",num(1500,"kcal"),"Your target","w2")+card("Protein","Daily target",num(135,"g"),"Your target","w2")+
+card("How to log food","",`<div>In a Claude chat with Tarin connected, say what you ate with amounts, for example “150 g raw chicken breast and 200 g skyr”. Then ask to refresh this dashboard.</div>`,"Tarin food log","w4")],
+["Workouts","M13 3L5 14h6l-1 7 8-11h-6z",["Load is holding.","Fitness is 49.5."],"Fatigue 48.2 / form -2.8 / estimates from duration",()=>
+card("Fitness and fatigue","Low confidence",line([{n:"Fitness",v:D.ctl},{n:"Fatigue",v:D.atl}],days(14),"")+`<div class="mu">White is fitness, gray is fatigue.</div>`,"Tarin estimate","w2")+
+card("Sport split","23 Nov to 20 Dec",rows(Object.entries(D.split).map(([k,v])=>[k,v+" min"]))+bars(Object.values(D.split),Object.keys(D.split),"min"),AH,"w2")+
+card("Last 2 weeks","10 to 23 Dec",rows(D.dec.slice(9).map((m,i)=>[`${i+10} Dec${D.liftDays.includes(i+10)?", lift":""}`,m?m+" min":"Nothing logged"]).reverse()),AH,"w4")],
+["Plan calendar","M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",["December so far.","9 lifting days."],"No plan saved / logged minutes shown / today outlined",()=>
+card("December 2026","Logged",`<div class="cal">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<span class="mu">${x}</span>`).join("")}<span></span>${[...Array(31)].map((_,i)=>{const m=D.dec[i],l=D.liftDays.includes(i+1);return `<div class="d ${i==22?"t":""}" ${m!=null?`data-t="${i+1} Dec: ${m} min${l?", lift":""}"`:""}>${i+1}<br>${l?"<i>Lift</i><br>":""}${m?m+"m":""}</div>`}).join("")}</div>`,AH,"w4")]];
+$("#nav").innerHTML="<b>P</b>"+V.map((v,i)=>`<button title="${v[0]}" aria-label="${v[0]}" data-n="${i}"><svg class="i" viewBox="0 0 24 24"><path d="${v[1]}"/></svg></button>`).join("");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function show(i){const v=V[i];$("#m").innerHTML=`<div class="mu">${v[0]}, data pulled ${D.pulled}</div><h1>${v[2][0]} <span>${v[2][1]}</span></h1><div>${v[3]}</div><div class="grid">${v[4]()}</div>`;
+document.querySelectorAll("nav button").forEach((b,k)=>b.classList.toggle("on",k==i));
+document.querySelectorAll(".c").forEach((c,k)=>c.style.animationDelay=k*50+"ms");
+if(!calm)document.querySelectorAll("[data-v]").forEach(e=>{const t=performance.now(),f=n=>{const p=Math.max(0,Math.min(1,(n-t)/800));e.textContent=(e.dataset.v*p).toFixed(e.dataset.d);p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});scrollTo(0,0)}
+$("#nav").onclick=e=>{const b=e.target.closest("button");b&&show(+b.dataset.n)};
+$("#m").onchange=e=>{done[e.target.dataset.c]=e.target.checked;try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}};
+const tip=$("#tip");
+addEventListener("pointermove",e=>{let t=e.target.closest("[data-t]")?.dataset.t;const s=e.target.closest("svg[data-l]");
+document.querySelectorAll(".x").forEach(x=>x.setAttribute("opacity",0));
+if(s){const d=JSON.parse(s.dataset.l),r=s.getBoundingClientRect(),i=Math.max(0,Math.min(d.labels.length-1,Math.round((e.clientX-r.left)/r.width*(d.labels.length-1)))),x=i*600/(d.labels.length-1),l=s.querySelector(".x");l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("opacity",1);t=d.labels[i]+d.sets.map(q=>`\n${q.n}: ${q.v[i]??"no reading"} ${q.v[i]!=null?d.unit:""}`).join("")}
+tip.style.display=t?"block":"none";if(t){tip.textContent=t;tip.style.left=Math.min(e.clientX+12,innerWidth-190)+"px";tip.style.top=e.clientY+12+"px"}
+const c=e.target.closest(".c");document.querySelectorAll(".c").forEach(o=>o!==c&&(o.style.transform=""));
+if(c){const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty("--x",x+"px");c.style.setProperty("--y",y+"px");if(!calm)c.style.transform=`perspective(900px) translateY(-4px) rotateX(${(.5-y/r.height)*3}deg) rotateY(${(x/r.width-.5)*3}deg)`}});
+show(0);
+</script></body></html>
